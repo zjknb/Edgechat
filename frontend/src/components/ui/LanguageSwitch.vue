@@ -36,7 +36,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   <div ref="root" class="language-switch-wrap" @keydown.esc="closeMenu">
     <button
       type="button"
-      class="language-switch"
+      class="header-preference-button language-switch"
       :title="t('language.select')"
       :aria-label="t('language.select')"
       :aria-expanded="menuOpen"
@@ -70,37 +70,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   display: inline-flex;
 }
 
-.language-switch {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  display: inline-grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid rgba(88, 107, 124, 0.22);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
-  color: currentColor;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
-}
-
-.language-switch:hover {
-  border-color: rgba(45, 156, 151, 0.42);
-  background: rgba(255, 255, 255, 0.94);
-}
-
-.language-switch:active {
-  transform: scale(0.96);
-}
-
-.language-switch:focus-visible {
-  outline: 2px solid rgba(45, 156, 151, 0.62);
-  outline-offset: 2px;
-}
-
 .language-switch__menu {
   position: absolute;
   z-index: 120;
@@ -110,7 +79,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   padding: 6px;
   border: 1px solid rgba(88, 107, 124, 0.2);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--night-paper, rgba(255, 255, 255, 0.98));
   box-shadow: 0 12px 32px rgba(27, 44, 56, 0.16);
 }
 
@@ -125,7 +94,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #1f292e;
+  color: var(--night-ink, #1f292e);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -138,13 +107,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
 }
 
 .language-switch__option[aria-current='true'] {
-  color: #08766a;
+  color: var(--night-accent, #08766a);
   font-weight: 650;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .language-switch {
-    transition: none;
-  }
-}
 </style>
